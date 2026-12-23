@@ -1,6 +1,6 @@
 import styles from "./Header.module.css";
 import { Search } from "lucide-react";
-import defaultAvatar from "../../assets/circle-user.svg";
+import defaultAvatar from "../../assets/default-avatar.svg";
 import type { SubmitEvent } from "react";
 const handleSearchSubmit = (e: SubmitEvent<HTMLFormElement>) => {
   e.preventDefault();

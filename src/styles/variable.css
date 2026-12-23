@@ -1,0 +1,18 @@
+:root {
+  --color-bg: #121212;
+  --color-sidebar: #171717;
+  --color-card: #1e1e1e;
+  --color-active: #3b3b2d;
+  --color-surface: #292929;
+  --color-primary: #f5f29a;
+  --color-primary-hover: #e8e47e;
+  --color-income: #7bcb7b;
+  --color-expense: #f18b72;
+  --color-blue: #70b9e8;
+  --color-purple: #bca5e8;
+  --color-text: #f2f0e8;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #707070;
+  --color-border: #2b2b2b;
+  --color-divider: #303030;
+}

@@ -1,0 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap");
+.sidebar {
+  width: 265px;
+  min-width: 265px;
+  height: 100vh;
+  flex-shrink: 0;
+  background-color: var(--color-sidebar);
+}
+.sidebar_container {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+.sidebar_title {
+  color: var(--color-primary);
+  font-size: 48px;
+  font-family: "Kalam", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.sidebar_item {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+.item_list {
+  color: var(--color-text);
+  display: flex;
+  gap: 30px;
+  font-size: 18px;
+  align-items: center;
+}
+.icon {
+  color: aliceblue;
+}

@@ -1,11 +1,14 @@
 import "./App.css";
 import "../styles/variable.css";
 import { Sidebar } from "../components/sidebar/Sidebar";
-import { Header } from "../components/header/header";
+import { Header } from "..//components/header/Header";
 function App() {
   return (
     <>
-      <Sidebar />
+      <main className="main">
+        <Sidebar />
+        <Header />
+      </main>
     </>
   );
 }

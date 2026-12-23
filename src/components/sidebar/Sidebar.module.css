@@ -7,21 +7,21 @@
   flex-shrink: 0;
   background-color: var(--color-sidebar);
 }
-.sidebar_container {
+.sidebar__container {
   padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 50px;
 }
-.sidebar_title {
+.sidebar__logo {
   color: var(--color-primary);
   font-size: 48px;
   font-family: "Kalam", cursive;
   font-weight: 400;
   font-style: normal;
 }
-.sidebar_item {
+.sidebar__list {
   display: flex;
   flex-direction: column;
   gap: 40px;

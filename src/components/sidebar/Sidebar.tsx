@@ -1,5 +1,4 @@
 import styles from "./Sidebar.module.css";
-import "../../styles/variable.css";
 import type { SidebarNavigation } from "../../types/sidebarNavigation";
 import { House, TableOfContents, ChartPie, Tag } from "lucide-react";
 
@@ -12,16 +11,16 @@ const navigationItem: SidebarNavigation[] = [
 export const Sidebar = () => {
   return (
     <>
-      <aside className={styles.sidebar}>
-        <div className={styles.sidebar_container}>
-          <h1 className={styles.sidebar_title}>MyMoney</h1>
-          <nav>
-            <ul className={styles.sidebar_item}>
+      <aside className={styles["sidebar"]}>
+        <div className={styles["sidebar__container"]}>
+          <h1 className={styles["sidebar__logo"]}>MyMoney</h1>
+          <nav aria-label="Навигационная панель">
+            <ul className={styles["sidebar__list"]}>
               {navigationItem.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <li className={styles.item_list} key={item.id}>
-                    <Icon className={styles.icon} />
+                  <li className={styles["item_list"]} key={item.id}>
+                    <Icon className={styles["icon"]} />
                     <a href={item.path}>{item.title}</a>
                   </li>
                 );

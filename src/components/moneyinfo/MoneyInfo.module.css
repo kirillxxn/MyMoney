@@ -1,8 +1,9 @@
 .section__cards {
   display: flex;
   padding: 20px;
-  gap: 20px;
+  gap: 70px;
   font-family: var(--font-primary);
+  justify-content: space-around;
 }
 .section__cards-item {
   display: flex;

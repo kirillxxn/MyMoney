@@ -37,3 +37,17 @@
 .icon {
   color: aliceblue;
 }
+.sidebar__addButton {
+  background-color: var(--color-primary);
+  width: 100%;
+  height: 50px;
+  border-radius: 20px;
+  transition: all 0.2s ease-in-out;
+}
+.sidebar__addButton:hover {
+  opacity: 0.5;
+  transition: all 0.2s ease-in-out;
+}
+.addButton-text {
+  font-family: var(--font-primary);
+}

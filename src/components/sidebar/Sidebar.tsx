@@ -1,6 +1,8 @@
 import styles from "./Sidebar.module.css";
 import type { SidebarNavigation } from "../../types/sidebarNavigation";
 import { House, TableOfContents, ChartPie, Tag } from "lucide-react";
+import { useState } from "react";
+import { AddTransactionsModal } from "./addtransactionsmodal.tsx/AddTransactionsmodal";
 
 const navigationItem: SidebarNavigation[] = [
   { id: 1, title: "Главная", icon: House, path: "/" },
@@ -8,7 +10,12 @@ const navigationItem: SidebarNavigation[] = [
   { id: 3, title: "Аналитика", icon: ChartPie, path: "/analytic" },
   { id: 4, title: "Категории", icon: Tag, path: "/category" },
 ];
+
 export const Sidebar = () => {
+  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const handleClickModal = () => {
+    setModalIsOpen((modalIsOpen) => !modalIsOpen);
+  };
   return (
     <>
       <aside className={styles["sidebar"]}>
@@ -27,6 +34,17 @@ export const Sidebar = () => {
               })}
             </ul>
           </nav>
+          <button
+            onClick={handleClickModal}
+            className={styles["sidebar__addButton"]}
+          >
+            <span className={styles["addButton-text"]}>Добавить операцию</span>
+          </button>
+          {modalIsOpen && (
+            <div>
+              <AddTransactionsModal onClose={() => setModalIsOpen(false)} />
+            </div>
+          )}
         </div>
       </aside>
     </>

@@ -4,15 +4,20 @@
   height: 100px;
   display: flex;
   justify-content: space-between;
+  font-family: var(--font-primary);
 }
 .header__text {
   padding: 20px;
 }
 .header__title {
   font-size: 20px;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 .header__subtitle {
   color: var(--color-text-secondary);
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 .header__actions {
   display: flex;

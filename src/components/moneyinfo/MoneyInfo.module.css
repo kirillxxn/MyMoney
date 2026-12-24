@@ -1,0 +1,40 @@
+.section__cards {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+  font-family: var(--font-primary);
+}
+.section__cards-item {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 20px;
+  background-color: var(--color-card);
+  border-radius: 20px;
+  padding: 10px 50px;
+  text-wrap: nowrap;
+}
+.card__item-icon-container {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+}
+.cards__item-icon {
+  padding: 10px;
+}
+.card__item-info {
+  display: flex;
+  flex-direction: column;
+  align-items: self-start;
+}
+.card__item-title {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+.cards__item-quantity {
+  font-size: 26px;
+  font-optical-sizing: auto;
+  font-weight: bold;
+}

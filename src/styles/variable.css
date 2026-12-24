@@ -15,4 +15,9 @@
   --color-text-muted: #707070;
   --color-border: #2b2b2b;
   --color-divider: #303030;
+  --color-income-bg: #7bcb7b1e;
+  --color-expense-bg: #f18b7227;
+  --color-balance-bg: #f5f29a2d;
+  --font-logo: "Kalam", cursive;
+  --font-primary: "Manrope", sans-serif;
 }

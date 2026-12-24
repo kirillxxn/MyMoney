@@ -27,15 +27,30 @@
   flex-direction: column;
   gap: 10px;
 }
-.item__list-description {
+.cardInfo__infoContainer {
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.infoContainer__icon {
+  padding: 10px;
+  border-radius: 20px;
+}
+.income-bg-icon {
+  background-color: var(--color-income-bg);
+}
+.expense-bg-icon {
+  background-color: var(--color-expense-bg);
+}
+.infoContainer__description {
   color: var(--color-text);
 }
 .item__list-date {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--color-text-secondary);
 }
-.list__item-quantity {
-}
+
 .income {
   color: var(--color-income);
 }

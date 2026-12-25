@@ -7,6 +7,12 @@ export const AddTransactionsModal = ({
   onClose,
 }: AddTransactionsModalProps) => {
   const [valueSum, setValueSum] = useState("");
+  const [typeOperation, setTypeOperation] = useState<"income" | "expense">(
+    "expense",
+  );
+  const handleTypeOperation = (name: "income" | "expense") => {
+    setTypeOperation(name);
+  };
   return (
     <>
       <div className={styles["modal__overlay"]}>
@@ -27,6 +33,8 @@ export const AddTransactionsModal = ({
               className={`${styles["typeOperation__container"]}
                 ${styles["btn"]}`}
               type="button"
+              name="income"
+              onClick={() => handleTypeOperation("income")}
             >
               <CornerLeftUp color="var(--color-income)" />
               Доход
@@ -36,6 +44,8 @@ export const AddTransactionsModal = ({
               className={`${styles["typeOperation__container"]}
                 ${styles["btn"]}`}
               type="button"
+              name="expense"
+              onClick={() => handleTypeOperation("expense")}
             >
               <CornerRightDown color="var(--color-expense)" />
               Расход

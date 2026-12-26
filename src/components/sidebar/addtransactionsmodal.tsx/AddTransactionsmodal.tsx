@@ -7,9 +7,13 @@ export const AddTransactionsModal = ({
   onClose,
 }: AddTransactionsModalProps) => {
   const [valueSum, setValueSum] = useState("");
-  const [typeOperation, setTypeOperation] = useState<"income" | "expense">(
-    "expense",
-  );
+  const [typeOperation, setTypeOperation] = useState<
+    "income" | "expense" | null
+  >(null);
+  const transactionFilter = categoriesList.filter((item) => {
+    return item.type === typeOperation;
+  });
+
   const handleTypeOperation = (name: "income" | "expense") => {
     setTypeOperation(name);
   };
@@ -31,7 +35,7 @@ export const AddTransactionsModal = ({
             <button
               aria-label="Кнопка добавления дохода"
               className={`${styles["typeOperation__container"]}
-                ${styles["btn"]}`}
+                ${styles["btn"]} ${typeOperation === "income" ? styles["active"] : ""}`}
               type="button"
               name="income"
               onClick={() => handleTypeOperation("income")}
@@ -42,7 +46,7 @@ export const AddTransactionsModal = ({
             <button
               aria-label="Кнопка добавления расхода"
               className={`${styles["typeOperation__container"]}
-                ${styles["btn"]}`}
+                ${styles["btn"]} ${typeOperation === "expense" ? styles["active"] : ""}`}
               type="button"
               name="expense"
               onClick={() => handleTypeOperation("expense")}
@@ -71,15 +75,16 @@ export const AddTransactionsModal = ({
                 className={styles["form__category-select"]}
                 id="user-category"
               >
-                <option value="">Выберите категорию</option>
-                {categoriesList.map((listCategory) => {
+                {typeOperation === null ? (
+                  <option value="">Выберите тип операции</option>
+                ) : (
+                  <option value="">Выберите категорию</option>
+                )}
+
+                {transactionFilter.map((item) => {
                   return (
-                    <option
-                      value={listCategory.id}
-                      className={styles["category__select-option"]}
-                      key={listCategory.id}
-                    >
-                      {listCategory.title}
+                    <option key={item.id} value={item.id}>
+                      {item.title}
                     </option>
                   );
                 })}

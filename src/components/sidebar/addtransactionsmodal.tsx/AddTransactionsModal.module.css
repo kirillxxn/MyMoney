@@ -87,6 +87,11 @@
     border-color 0.2s ease,
     transform 0.2s ease;
 }
+.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
 .modal__form {
   display: flex;
   flex-direction: column;

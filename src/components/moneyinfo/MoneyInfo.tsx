@@ -1,9 +1,9 @@
 import styles from "./MoneyInfo.module.css";
-import { moneyInfo } from "../../store/moneyInfo";
 import type { MoneyInfoConfig } from "../../types/moneyInfoConfig";
 import incomeIcon from "../../assets/income-card.svg";
 import expenseIcon from "../../assets/expense-card.svg";
 import balanceIcon from "../../assets/balance-card.svg";
+import type { LastOperationsProps } from "../../types/lastOperationsProps";
 const moneyInfoConfig: MoneyInfoConfig = {
   income: {
     title: "Доходы ( месяц )",
@@ -28,15 +28,37 @@ const moneyInfoConfig: MoneyInfoConfig = {
   },
 };
 
-export const MoneyInfo = () => {
+export const MoneyInfo = ({ transactions }: LastOperationsProps) => {
+  const incomeBalance = transactions.filter((item) => {
+    return item.typeOfOperation === "income";
+  });
+  const expenseBalance = transactions.filter((item) => {
+    return item.typeOfOperation === "expense";
+  });
+  let totalIncome = 0;
+  let totalExpense = 0;
+
+  for (const item of incomeBalance) {
+    totalIncome += item.totalSum;
+  }
+  for (const item of expenseBalance) {
+    totalExpense += item.totalSum;
+  }
+
+  const totalBalance = totalIncome - totalExpense;
+  const totals = {
+    income: totalIncome,
+    expense: totalExpense,
+    balance: totalBalance,
+  };
+  type TotalKey = keyof typeof totals;
   return (
     <>
       <section className={styles["section"]}>
         <ul className={styles["section__cards"]}>
-          {moneyInfo.map((item) => {
-            const config = moneyInfoConfig[item.operationType];
+          {Object.entries(moneyInfoConfig).map(([key, config]) => {
             return (
-              <li className={styles["section__cards-item"]} key={item.id}>
+              <li className={styles["section__cards-item"]} key={key}>
                 <div
                   style={{ backgroundColor: config.backgroundColor }}
                   className={styles["card__item-icon-container"]}
@@ -57,7 +79,7 @@ export const MoneyInfo = () => {
                     {new Intl.NumberFormat("ru-RU", {
                       style: "currency",
                       currency: "RUB",
-                    }).format(item.quantity)}
+                    }).format(totals[key as TotalKey])}
                   </span>
                 </div>
               </li>

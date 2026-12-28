@@ -1,8 +1,8 @@
 import styles from "./lastTransactions.module.css";
-import { transactionTest } from "../../store/transactionsTest";
-const sliceLastTransaction = transactionTest.slice(0, 4);
 import { categoriesList } from "../../store/categories";
-export const LastTransactions = () => {
+import type { LastOperationsProps } from "../../types/lastOperationsProps";
+export const LastTransactions = ({ transactions }: LastOperationsProps) => {
+  const sliceLastTransaction = transactions.slice(0, 4);
   return (
     <>
       <section className={styles["section__transactions"]}>
@@ -25,7 +25,7 @@ export const LastTransactions = () => {
                       {Icon && <Icon />}
                     </span>
                     <span className={styles["infoContainer__description"]}>
-                      {item.description}
+                      {category?.title}
                     </span>
                   </div>
                   <p className={styles["item__list-date"]}>

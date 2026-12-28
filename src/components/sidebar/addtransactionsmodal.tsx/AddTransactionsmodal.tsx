@@ -3,19 +3,61 @@ import type { AddTransactionsModalProps } from "../../../types/addTransactionsMo
 import styles from "./AddTransactionsModal.module.css";
 import { CircleX, CornerLeftUp, CornerRightDown } from "lucide-react";
 import { categoriesList } from "../../../store/categories";
+import type { Transaction } from "../../../types/transaction";
+import { moneyInfo } from "../../../store/moneyInfo";
+
 export const AddTransactionsModal = ({
   onClose,
+  onAddTransaction,
 }: AddTransactionsModalProps) => {
   const [valueSum, setValueSum] = useState("");
+  const [selectCategory, setSelectCategory] = useState<number | null>(null);
   const [typeOperation, setTypeOperation] = useState<
     "income" | "expense" | null
   >(null);
+  const [dateOperation, setDateOperation] = useState<string | null>(null);
+  const [description, setDescription] = useState<string>("");
+
   const transactionFilter = categoriesList.filter((item) => {
     return item.type === typeOperation;
   });
 
   const handleTypeOperation = (name: "income" | "expense") => {
     setTypeOperation(name);
+    setSelectCategory(null);
+  };
+
+  const handleSubmit = (e: React.SubmitEvent) => {
+    e.preventDefault();
+    if (
+      Number(valueSum) <= 0 ||
+      selectCategory === null ||
+      typeOperation === null ||
+      !dateOperation
+    ) {
+      return;
+    }
+
+    const newTransaction: Transaction = {
+      id: Date.now(),
+      typeOfOperation: typeOperation,
+      totalSum: Number(valueSum),
+      category: selectCategory,
+      date: dateOperation,
+      description: description,
+    };
+
+    const Balance = moneyInfo.find((item) => {
+      return item.operationType === "balance";
+    })?.quantity;
+
+    onAddTransaction(newTransaction);
+    onClose();
+    if (typeOperation === "income" && Balance !== undefined) {
+      return Balance + newTransaction.totalSum;
+    } else if (typeOperation === "expense" && Balance !== undefined) {
+      return Balance - newTransaction.totalSum;
+    }
   };
   return (
     <>
@@ -55,7 +97,11 @@ export const AddTransactionsModal = ({
               Расход
             </button>
           </div>
-          <form className={styles["modal__form"]} action="">
+          <form
+            className={styles["modal__form"]}
+            action=""
+            onSubmit={handleSubmit}
+          >
             <label className={styles["modal__form-sum"]} htmlFor="user-sum">
               Сумма
               <input
@@ -74,6 +120,12 @@ export const AddTransactionsModal = ({
                 name="category"
                 className={styles["form__category-select"]}
                 id="user-category"
+                onChange={(e) =>
+                  setSelectCategory(
+                    e.target.value === "" ? null : Number(e.target.value),
+                  )
+                }
+                value={selectCategory ?? ""}
               >
                 {typeOperation === null ? (
                   <option value="">Выберите тип операции</option>
@@ -97,6 +149,8 @@ export const AddTransactionsModal = ({
                 name="date"
                 className={styles["form__date-input"]}
                 type="date"
+                onChange={(e) => setDateOperation(e.target.value)}
+                value={dateOperation ?? ""}
               />
             </label>
             <label
@@ -109,6 +163,8 @@ export const AddTransactionsModal = ({
                 name="descriptions"
                 className={styles["form__description-input"]}
                 type="text"
+                onChange={(e) => setDescription(e.target.value)}
+                value={description}
               />
             </label>
             <div
@@ -124,7 +180,7 @@ export const AddTransactionsModal = ({
                 Отмена
               </button>
               <button
-                aria-label="Кнопка добавления расхода"
+                aria-label="Кнопка добавления операции"
                 className={`${styles["typeAction__container"]} ${styles["btn"]}`}
                 type="submit"
               >

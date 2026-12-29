@@ -26,7 +26,6 @@ export const AddTransactionsModal = ({
     setTypeOperation(name);
     setSelectCategory(null);
   };
-
   const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
     if (
@@ -53,9 +52,14 @@ export const AddTransactionsModal = ({
 
     onAddTransaction(newTransaction);
     onClose();
+
     if (typeOperation === "income" && Balance !== undefined) {
       return Balance + newTransaction.totalSum;
-    } else if (typeOperation === "expense" && Balance !== undefined) {
+    } else if (
+      typeOperation === "expense" &&
+      Balance !== undefined &&
+      Balance >= 0
+    ) {
       return Balance - newTransaction.totalSum;
     }
   };

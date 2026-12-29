@@ -5,11 +5,13 @@ import { Header } from "..//components/header/Header";
 import { Dashboard } from "..//pages/dashboard/Dashboard";
 import { useState } from "react";
 import type { Transaction } from "../types/transaction";
-import { transactionTest } from "../store/transactionsTest";
+import { transactionsData } from "../store/transactionsData";
+import { Routes, Route } from "react-router";
+import { Operations } from "../pages/operations/Operations";
 
 function App() {
   const [transactions, setTransactions] =
-    useState<Transaction[]>(transactionTest);
+    useState<Transaction[]>(transactionsData);
   const handleAddTransactions = (newTransaction: Transaction) => {
     setTransactions((prev) => [newTransaction, ...prev]);
   };
@@ -19,7 +21,13 @@ function App() {
         <Sidebar onAddTransaction={handleAddTransactions} />
         <section className="section">
           <Header />
-          <Dashboard transactions={transactions} />
+          <Routes>
+            <Route
+              path="/"
+              element={<Dashboard transactions={transactions} />}
+            />
+            <Route path="/operations" element={<Operations />} />
+          </Routes>
         </section>
       </main>
     </>

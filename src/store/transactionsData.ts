@@ -1,6 +1,6 @@
 import type { Transaction } from "../types/transaction";
 
-export const transactionTest: Transaction[] = [
+export const transactionsData: Transaction[] = [
   {
     id: 1,
     typeOfOperation: "income",

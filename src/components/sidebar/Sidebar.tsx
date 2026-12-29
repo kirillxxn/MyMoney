@@ -7,7 +7,7 @@ import type { SidebarProps } from "../../types/sidebarProps";
 
 const navigationItem: SidebarNavigation[] = [
   { id: 1, title: "Главная", icon: House, path: "/" },
-  { id: 2, title: "Операции", icon: TableOfContents, path: "/operation" },
+  { id: 2, title: "Операции", icon: TableOfContents, path: "/operations" },
   { id: 3, title: "Аналитика", icon: ChartPie, path: "/analytic" },
   { id: 4, title: "Категории", icon: Tag, path: "/category" },
 ];

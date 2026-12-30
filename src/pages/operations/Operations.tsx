@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import styles from "./Operations.module.css";
-import { CalendarDays } from "lucide-react";
 import { transactionsData } from "../../store/transactionsData";
 import { categoriesList } from "../../store/categories";
+import { DatePicker } from "../../components/datepicker/datePicker";
 
 export const Operations = () => {
-  const [date, setDate] = useState<string | undefined>("");
+  const [date, setDate] = useState<string | null>("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const selectedDate = transactionsData.filter((item) => {
@@ -33,13 +33,7 @@ export const Operations = () => {
           >
             <label className={styles["article__form-label"]} htmlFor="">
               Выберите дату для просмотра операций за этот день
-              <input
-                onChange={(e) => setDate(e.target.value)}
-                value={date}
-                className={styles["article__form-input"]}
-                type="date"
-              />
-              <CalendarDays className={styles["form__input-calendarIcon"]} />
+              <DatePicker date={date} setDate={setDate} />
             </label>
             <button type="submit" className={styles["article__form-button"]}>
               <span className={styles["form__button-text"]}>Найти</span>

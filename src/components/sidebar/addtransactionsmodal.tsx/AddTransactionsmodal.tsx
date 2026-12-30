@@ -5,6 +5,7 @@ import { CircleX, CornerLeftUp, CornerRightDown } from "lucide-react";
 import { categoriesList } from "../../../store/categories";
 import type { Transaction } from "../../../types/transaction";
 import { moneyInfo } from "../../../store/moneyInfo";
+import { DatePicker } from "../../datepicker/datePicker";
 
 export const AddTransactionsModal = ({
   onClose,
@@ -148,14 +149,7 @@ export const AddTransactionsModal = ({
             </label>
             <label className={styles["form__date"]} htmlFor="user-date">
               Дата
-              <input
-                id="user-date"
-                name="date"
-                className={styles["form__date-input"]}
-                type="date"
-                onChange={(e) => setDateOperation(e.target.value)}
-                value={dateOperation ?? ""}
-              />
+              <DatePicker date={dateOperation} setDate={setDateOperation} />
             </label>
             <label
               className={styles["form__description"]}

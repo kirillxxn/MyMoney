@@ -23,27 +23,7 @@
   font-size: 18px;
   position: relative;
 }
-.article__form-input {
-  color: var(--color-text);
-  background-color: var(--color-sidebar);
-  padding: 20px;
-  font-size: 18px;
-  border-radius: 20px;
-}
-::-webkit-calendar-picker-indicator {
-  background: none;
-  z-index: 1;
-  width: 20px;
-  height: 25px;
-  cursor: pointer;
-}
-.form__input-calendarIcon {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 0;
-  cursor: pointer;
-}
+
 .article__form-button {
   background-color: var(--color-primary);
   width: 100%;

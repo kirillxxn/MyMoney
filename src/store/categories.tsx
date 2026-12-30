@@ -44,7 +44,6 @@ import {
 } from "lucide-react";
 
 export const categoriesList: Categories[] = [
-  // ДОХОДЫ
   {
     id: 1,
     title: "Зарплата",

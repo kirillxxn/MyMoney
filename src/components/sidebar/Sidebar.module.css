@@ -4,6 +4,8 @@
   height: 100vh;
   flex-shrink: 0;
   background-color: var(--color-sidebar);
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 .sidebar__container {
   padding: 10px;

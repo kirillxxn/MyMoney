@@ -58,3 +58,50 @@
 .form__button-text {
   font-weight: bold;
 }
+
+.article__item-list {
+  background-color: var(--color-card);
+  width: 100%;
+  border-radius: 20px;
+  padding: 20px;
+}
+.item__list {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  border-bottom: 1px var(--color-border) solid;
+}
+.item__list-operationInfo {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.list__operationInfo-description {
+  color: var(--color-text);
+  font-size: 18px;
+}
+.list__operationInfo-iconContainer {
+  padding: 10px;
+  border-radius: 20px;
+}
+.list__operationInfo-icon {
+  color: var(--color-primary);
+}
+.income-bg-icon {
+  background-color: var(--color-income-bg);
+}
+.expense-bg-icon {
+  background-color: var(--color-expense-bg);
+}
+.income {
+  color: var(--color-income);
+}
+.income::before {
+  content: " + ";
+}
+.expense {
+  color: var(--color-expense);
+}
+.expense::before {
+  content: " - ";
+}

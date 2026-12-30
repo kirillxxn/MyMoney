@@ -2,7 +2,12 @@ import styles from "./lastTransactions.module.css";
 import { categoriesList } from "../../store/categories";
 import type { LastOperationsProps } from "../../types/lastOperationsProps";
 export const LastTransactions = ({ transactions }: LastOperationsProps) => {
-  const sliceLastTransaction = transactions.slice(0, 4);
+  const lastDateTransactions = [...transactions]
+    .sort((a, b) => {
+      return b.date.localeCompare(a.date);
+    })
+    .slice(0, 4);
+
   return (
     <>
       <section className={styles["section__transactions"]}>
@@ -10,7 +15,7 @@ export const LastTransactions = ({ transactions }: LastOperationsProps) => {
           Последние транзакции
         </h3>
         <ul className={styles["transactions__item-list"]}>
-          {sliceLastTransaction.map((item) => {
+          {lastDateTransactions.map((item) => {
             const category = categoriesList.find((categoryItem) => {
               return categoryItem.id === item.category;
             });

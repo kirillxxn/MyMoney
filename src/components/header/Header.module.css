@@ -5,6 +5,11 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-radius: 10px;
+  background-color: var(--color-bg-sticky-header);
 }
 .header__text {
   padding: 20px;

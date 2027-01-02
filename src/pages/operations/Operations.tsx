@@ -3,7 +3,7 @@ import styles from "./Operations.module.css";
 import { transactionsData } from "../../store/transactionsData";
 import { categoriesList } from "../../store/categories";
 import { DatePicker } from "../../components/datepicker/datePicker";
-
+import { ArrowRight, ArrowLeft } from "lucide-react";
 export const Operations = () => {
   const [date, setDate] = useState<string | null>("");
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -11,13 +11,18 @@ export const Operations = () => {
   const selectedDate = transactionsData.filter((item) => {
     return item.date === date;
   });
+
   const viewOperationQuantity = 6;
   const totalPages = Math.ceil(selectedDate.length / viewOperationQuantity);
+  const lastIndex = currentPage * viewOperationQuantity;
+  const firstIndex = lastIndex - viewOperationQuantity;
+  const currentItems = selectedDate.slice(firstIndex, lastIndex);
   const handleClickButton = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!date) {
       return;
     }
+    setCurrentPage(1);
     setIsSubmitted(true);
   };
 
@@ -40,10 +45,16 @@ export const Operations = () => {
             </button>
           </form>
         </>
+      ) : selectedDate.length === 0 ? (
+        <>
+          <span className={styles["article__noOperation-span"]}>
+            В данном периоде времени нет операций
+          </span>
+        </>
       ) : (
         <>
           <ul className={styles["article__item-list"]}>
-            {selectedDate.map((item) => {
+            {currentItems.map((item) => {
               const category = categoriesList.find((categoryItem) => {
                 return categoryItem.id === item.category;
               });
@@ -75,6 +86,25 @@ export const Operations = () => {
               );
             })}
           </ul>
+          <div className={styles["list__buttonPage-container"]}>
+            <button
+              className={styles["buttonPage__container-btn"]}
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+              disabled={currentPage === 1}
+            >
+              {<ArrowLeft className={styles["container__btn-arrow"]} />}
+            </button>
+            <span className={styles["buttonPage__container-currentPage"]}>
+              {currentPage}
+            </span>
+            <button
+              className={styles["buttonPage__container-btn"]}
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+              disabled={currentPage === totalPages}
+            >
+              <ArrowRight className={styles["container__btn-arrow"]} />
+            </button>
+          </div>
         </>
       )}
     </article>
